@@ -31,21 +31,88 @@ The objective was to develop practical experience in security monitoring, cloud 
 
 ### 1. Azure Infrastructure Deployment
 
+I created a dedicated resource group named `mini-soc` in the East US 2 region to centrally organise and manage the Azure resources required for the SOC lab.
+
+#### Resource Group Creation
+
+The resource group provided a centralised approach to resource management and simplified the deployment and removal of the lab infrastructure.
+
+![Resource Group](screenshots/01-resource-group.png)
+
+#### Virtual Network Configuration
+
+I deployed a virtual network named `vnet-mini-soc` to provide the networking environment required for the virtual machine and associated resources.
+
+![Virtual Network](screenshots/02-virtual-network.png)
+
 ### 2. Windows Virtual Machine Configuration
+
+I deployed a Windows virtual machine named `vm-mini-soc` to act as the monitored endpoint within the SOC environment.
+
+The deployment included the following networking components:
+
+- Network Interface Card (NIC)
+- Network Security Group (NSG)
+- Public IP address resource
+- Virtual Network (VNet)
+
+![VM Infrastructure](screenshots/03-vm-infrastructure.png)
+
+The virtual machine was successfully deployed within the dedicated resource group.
+
+![VM Deployment](screenshots/04-vm-deployment.png)
+
+#### Secure Remote Access
+
+I accessed the Windows virtual machine using Azure Bastion, which supports secure remote access without requiring direct exposure of RDP ports to the internet.
+
+![Azure Bastion](screenshots/09-azure-bastion.png)
 
 ### 3. Log Analytics Workspace Deployment
 
+I deployed an Azure Log Analytics workspace named `Law-mini-soc` to provide a centralised platform for storing, querying and analysing security event logs.
+
+![Log Analytics Workspace](screenshots/05-log-analytics.png)
+
 ### 4. Microsoft Sentinel Configuration
+
+I integrated Microsoft Sentinel with the Log Analytics workspace to establish a cloud-based Security Information and Event Management (SIEM) environment.
+
+![Microsoft Sentinel](screenshots/06-sentinel-configuration.png)
 
 ### 5. Windows Security Event Collection
 
+I configured the Windows Security Events via Azure Monitor Agent (AMA) data connector to collect security events from the Windows virtual machine.
+
+#### Data Collection Rule
+
+I created a Data Collection Rule named `collect-security-events` to define the collection of Windows security events.
+
+![Data Collection Rule](screenshots/07-data-collection-rule.png)
+
+The data connector was successfully configured with the `AllEvents` filter and displayed a connected status.
+
+![Connected Data Connector](screenshots/08-connected-data-connector.png)
+
 ### 6. Security Log Analysis Using KQL
 
-## Investigation Findings
+I used Kusto Query Language (KQL) to query the `SecurityEvent` table within the Log Analytics workspace and identify failed authentication attempts.
 
-Three failed authentication events (Windows Event ID 4625) were identified within the selected query time range.
+Windows Event ID 4625 represents a failed logon attempt.
 
-The results demonstrated successful ingestion of Windows security events into the Log Analytics workspace and the ability to retrieve relevant authentication events using KQL.
+The following query filters security events to identify failed logons:
+
+```kusto
+SecurityEvent
+| where EventID == 4625
+```
+
+The query results showed three failed authentication events associated with the Windows virtual machine.
+
+![Failed Login Analysis](screenshots/10-failed-login-analysis.png)
+
+This demonstrated successful security log ingestion and the ability to retrieve and analyse relevant authentication events within a centralised monitoring environment.
+
 
 ## Skills Demonstrated
 
