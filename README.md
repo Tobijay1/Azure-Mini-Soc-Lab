@@ -27,6 +27,33 @@ The objective was to develop practical experience in security monitoring, cloud 
 - Data Collection Rules (DCR)
 - Kusto Query Language (KQL)
 
+## SOC Architecture
+
+The following diagram illustrates the logical architecture of the Azure Mini SOC Lab, including remote access, security event collection, centralised logging and security monitoring.
+
+## SOC Architecture
+
+The following diagram illustrates the architecture of the Azure Mini SOC Lab, including remote access, security event collection and centralised security monitoring.
+
+```mermaid
+flowchart TD
+    A[SOC Analyst] -->|Remote Access| B[Azure Bastion]
+
+    subgraph Network[Azure Virtual Network]
+        C[Windows Virtual Machine]
+        N[Network Security Group]
+        N -.->|Traffic Control| C
+    end
+
+    B --> C
+    C -->|Windows Security Events| D[Azure Monitor Agent]
+    E[Data Collection Rule - AllEvents] -.->|Collection Configuration| D
+    D -->|Log Ingestion| F[Log Analytics Workspace]
+    F --> G[Microsoft Sentinel]
+    A -->|KQL Queries| F
+    G -->|Security Monitoring| A
+```
+
 ## Project Implementation
 
 ### 1. Azure Infrastructure Deployment
