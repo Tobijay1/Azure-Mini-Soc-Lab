@@ -1,0 +1,20 @@
+// Identify repeated failed logins followed by a successful login
+// Proposed investigation query - not tested in the original lab
+
+let FailedLogins = SecurityEvent
+| where EventID == 4625
+| project Account, Computer, FailedTime = TimeGenerated;
+
+let SuccessfulLogins = SecurityEvent
+| where EventID == 4624
+| project Account, Computer, SuccessTime = TimeGenerated;
+
+FailedLogins
+| join kind=inner (SuccessfulLogins) on Account, Computer
+| where SuccessTime between (FailedTime .. (FailedTime + 15m))
+| summarize FailedAttempts = count(),
+    FirstFailure = min(FailedTime),
+    LastFailure = max(FailedTime)
+    by Account, Computer, SuccessTime
+| where FailedAttempts >= 3
+| order by SuccessTime desc
