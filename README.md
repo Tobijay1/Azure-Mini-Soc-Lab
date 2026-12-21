@@ -217,4 +217,4 @@ This project strengthened my understanding of how security monitoring and log an
 - [Azure Monitor Documentation](https://learn.microsoft.com/en-us/azure/azure-monitor/)
 - [Kusto Query Language Documentation](https://learn.microsoft.com/en-us/kusto/query/)
 
-This project was developed as a hands-on learning exercise, combining guided technical implementation, security event analysis and investigation documentation.
+This project was developed as a hands-on learning exercise, combining technical implementation, security event analysis and investigation documentation.
