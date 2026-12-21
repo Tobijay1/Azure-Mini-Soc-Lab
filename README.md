@@ -29,10 +29,6 @@ The objective was to develop practical experience in security monitoring, cloud 
 
 ## SOC Architecture
 
-The following diagram illustrates the logical architecture of the Azure Mini SOC Lab, including remote access, security event collection, centralised logging and security monitoring.
-
-## SOC Architecture
-
 The following diagram illustrates the architecture of the Azure Mini SOC Lab, including remote access, security event collection and centralised security monitoring.
 
 ```mermaid
