@@ -1,0 +1,5 @@
+// Identify failed Windows authentication attempts
+// Windows Event ID 4625 represents a failed logon
+
+SecurityEvent
+| where EventID == 4625
