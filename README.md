@@ -136,6 +136,37 @@ The query results showed three failed authentication events associated with the 
 
 This demonstrated successful security log ingestion and the ability to retrieve and analyse relevant authentication events within a centralised monitoring environment.
 
+## KQL Investigation Queries
+
+The following KQL queries demonstrate authentication event analysis and security investigation techniques.
+
+| Query | Description | Validation Status |
+|---|---|---|
+| [Failed Login Analysis](queries/failed-login-analysis.kql) | Identifies failed Windows authentication events | Validated |
+| [Repeated Failed Logins](queries/repeated-failed-logins.kql) | Identifies accounts experiencing multiple authentication failures | Proposed |
+| [Successful Login Analysis](queries/successful-login-analysis.kql) | Retrieves successful authentication events | Proposed |
+| [Suspicious Authentication Patterns](queries/suspicious-authentication-patterns.kql) | Correlates repeated failed logins with subsequent successful authentication | Proposed |
+
+## Investigation Findings
+
+The investigation identified three failed authentication events associated with the same user account and Windows endpoint within approximately 30 seconds.
+
+| Indicator | Finding |
+|---|---|
+| Event ID | 4625 |
+| Event Type | Failed authentication |
+| Target Account | azureuser |
+| Endpoint | vm-mini-soc |
+| Failed Attempts | 3 |
+| Observation Period | Approximately 30 seconds |
+
+The repeated authentication failures represent a pattern that warrants further investigation. However, the available evidence was insufficient to confirm malicious activity or account compromise.
+
+### Detailed Investigation Report
+
+The full investigation report includes the investigation methodology, event timeline, supporting evidence, security assessment and recommended mitigation measures.
+
+[View Full Security Investigation Report](investigations/failed-authentication-investigation.md)
 
 ## Skills Demonstrated
 
@@ -148,6 +179,42 @@ This demonstrated successful security log ingestion and the ability to retrieve 
 - Technical troubleshooting
 - Security investigation
 
+## Technical Challenges and Solutions
+
+| Challenge | Resolution | Knowledge Gained |
+|---|---|---|
+| Virtual machine size unavailable | Selected an available VM configuration compatible with the Azure subscription | Azure resource availability and deployment requirements |
+| Azure Bastion connection issue | Identified browser pop-up restrictions and established the connection within the existing browser tab | Remote access troubleshooting |
+| Security event collection | Configured Azure Monitor Agent and a Data Collection Rule | Security log ingestion and data collection |
+| Authentication event analysis | Used KQL to filter Windows security events by Event ID | SIEM querying and security event analysis |
+
 ## Lessons Learned
 
-This project provided hands-on experience in configuring a cloud-based security monitoring environment and understanding how security events are collected, centralised and analysed within a SOC environment.
+Through this project, I developed practical knowledge and experience in:
+
+- Deploying and configuring cloud-based security monitoring infrastructure.
+- Understanding the relationship between endpoints, data collection agents, Log Analytics and SIEM platforms.
+- Configuring Windows security event collection.
+- Using KQL to retrieve and analyse authentication events.
+- Identifying potentially suspicious authentication patterns.
+- Applying evidence-based investigative techniques to cybersecurity events.
+- Troubleshooting cloud infrastructure and remote access issues.
+- Documenting technical processes and security investigation findings.
+
+This project strengthened my understanding of how security monitoring and log analysis support the day-to-day responsibilities of a SOC Analyst.
+
+## Future Improvements
+
+- Configure Microsoft Sentinel analytics rules for suspicious authentication activity.
+- Generate and investigate simulated security incidents.
+- Explore automated incident response using SOAR capabilities.
+- Expand log collection to include additional endpoints and network data sources.
+- Develop Python scripts for security log analysis and automation.
+
+## References and Learning Resources
+
+- [Microsoft Sentinel Documentation](https://learn.microsoft.com/en-us/azure/sentinel/)
+- [Azure Monitor Documentation](https://learn.microsoft.com/en-us/azure/azure-monitor/)
+- [Kusto Query Language Documentation](https://learn.microsoft.com/en-us/kusto/query/)
+
+This project was developed as a hands-on learning exercise, combining guided technical implementation, security event analysis and investigation documentation.
