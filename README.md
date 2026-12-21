@@ -148,10 +148,6 @@ This demonstrated successful security log ingestion and the ability to retrieve 
 - Technical troubleshooting
 - Security investigation
 
-## Resource Cleanup
-
-Following completion of the lab, the Azure resource group was deleted to prevent unnecessary ongoing cloud infrastructure costs.
-
 ## Lessons Learned
 
 This project provided hands-on experience in configuring a cloud-based security monitoring environment and understanding how security events are collected, centralised and analysed within a SOC environment.
